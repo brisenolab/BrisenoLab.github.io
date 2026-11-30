@@ -10,10 +10,12 @@ import ResearchSection from './components/ResearchSection';
 import SoftwareSection from './components/SoftwareSection';
 import PublicationsSection from './components/PublicationsSection';
 import PeoplePage from './components/PeoplePage';
+import PersonProfilePage from './components/PersonProfilePage';
 import TeachingPage from './components/TeachingPage';
 import NewsPage from './components/NewsPage';
 import ContactJoinSection from './components/ContactJoinSection';
 import Footer from './components/Footer';
+import { PEOPLE } from './data/labData';
 
 const VALID_ROUTES = new Set<PageRoute>([
   'home',
@@ -26,23 +28,40 @@ const VALID_ROUTES = new Set<PageRoute>([
   'contact',
 ]);
 
-function parseHashRoute(): PageRoute {
+interface ParsedLocation {
+  route: PageRoute;
+  personSlug: string | null;
+}
+
+function parseHashLocation(): ParsedLocation {
   const raw = window.location.hash.replace(/^#\/?/, '').toLowerCase();
-  if (!raw) return 'home';
-  if (VALID_ROUTES.has(raw as PageRoute)) {
-    return raw as PageRoute;
+  if (!raw) return { route: 'home', personSlug: null };
+
+  if (raw.startsWith('people/')) {
+    const slug = raw.slice('people/'.length).replace(/\/+$/, '');
+    const matched = PEOPLE.find((p) => p.slug === slug && p.profile);
+    if (matched) {
+      return { route: 'people', personSlug: slug };
+    }
+    return { route: 'people', personSlug: null };
   }
-  return 'home';
+
+  if (VALID_ROUTES.has(raw as PageRoute)) {
+    return { route: raw as PageRoute, personSlug: null };
+  }
+  return { route: 'home', personSlug: null };
 }
 
 export default function App() {
-  const [route, setRoute] = useState<PageRoute>(() => parseHashRoute());
+  const [{ route, personSlug }, setLocation] = useState<ParsedLocation>(() =>
+    parseHashLocation()
+  );
   const [activeSystemId, setActiveSystemId] = useState<string>('mushroom');
   const [highlightedPubId, setHighlightedPubId] = useState<string | null>(null);
 
   useEffect(() => {
     const handleHashChange = () => {
-      setRoute(parseHashRoute());
+      setLocation(parseHashLocation());
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
     window.addEventListener('hashchange', handleHashChange);
@@ -54,9 +73,22 @@ export default function App() {
     if (window.location.hash !== targetHash) {
       window.location.hash = targetHash;
     }
-    setRoute(nextRoute);
+    setLocation({ route: nextRoute, personSlug: null });
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
+
+  const navigateToPerson = (slug: string) => {
+    const targetHash = `#/people/${slug}`;
+    if (window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
+    }
+    setLocation({ route: 'people', personSlug: slug });
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  const selectedPerson = personSlug
+    ? PEOPLE.find((p) => p.slug === personSlug && p.profile) ?? null
+    : null;
 
   const handleSelectSystem = (systemId: string) => {
     setActiveSystemId(systemId);
@@ -108,7 +140,19 @@ export default function App() {
           />
         )}
 
-        {route === 'people' && <PeoplePage onNavigate={navigateTo} />}
+        {route === 'people' &&
+          (selectedPerson ? (
+            <PersonProfilePage
+              person={selectedPerson}
+              onNavigate={navigateTo}
+              onSelectPerson={navigateToPerson}
+            />
+          ) : (
+            <PeoplePage
+              onNavigate={navigateTo}
+              onSelectPerson={navigateToPerson}
+            />
+          ))}
 
         {route === 'teaching' && <TeachingPage onNavigate={navigateTo} />}
 

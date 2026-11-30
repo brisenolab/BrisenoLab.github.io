@@ -64,13 +64,38 @@ export interface Publication {
   bibtex: string;
 }
 
+export interface PersonEducation {
+  institution: string;
+  degree: string;
+  period?: string;
+  details?: string;
+}
+
+export interface PersonProfile {
+  office?: string;
+  email?: string;
+  advisor?: string;
+  bio: string[];
+  researchInterests?: string[];
+  education?: PersonEducation[];
+  currentResearch?: {
+    summary: string;
+    projects: string[];
+  };
+  outreach?: string;
+}
+
 export interface Person {
+  slug?: string;
   name: string;
   role: string;
   group: 'member' | 'collaborator' | 'opportunity';
   affiliation: string;
   focus: string;
+  photo?: string;
+  photoAlt?: string;
   links?: { label: string; url: string }[];
+  profile?: PersonProfile;
 }
 
 export interface Course {
@@ -553,32 +578,157 @@ export const PEOPLE: Person[] = [
     ],
   },
   {
+    slug: 'patricia-soria',
     name: 'Patricia Soria Venegas',
     role: 'Ph.D. Student · SECIHTI Fellow',
     group: 'member',
-    affiliation: 'Department of Plant Pathology & Environmental Microbiology, Penn State',
-    focus: 'Doctoral research on viral ecology, host–virus interactions, and genomic characterization across agricultural and fungal systems.',
+    affiliation: 'Department of Plant Pathology and Environmental Microbiology, The Pennsylvania State University',
+    focus: 'Fungal virology, mycovirus discovery and diversity, and functional characterization of virus–fungus interactions across contrasting trophic lifestyles.',
+    photo: '/src/assets/images/people/patricia-soria.jpeg',
+    photoAlt: 'Portrait of Patricia Soria Venegas',
+    links: [
+      { label: 'ORCID', url: 'https://orcid.org/0009-0009-6447-8680' },
+      { label: 'GitHub', url: 'https://github.com/patysoriav' },
+    ],
+    profile: {
+      office: '301 Buckhout Laboratory',
+      email: 'pps5656@psu.edu',
+      advisor: 'Dr. Ricardo I. Alcalá Briseño',
+      bio: [
+        'I am a Ph.D. student in the Department of Plant Pathology and Environmental Microbiology at The Pennsylvania State University, working under the supervision of Dr. Ricardo I. Alcalá Briseño.',
+        'My research focuses on fungal virology, with particular emphasis on the discovery, diversity, and functional characterization of mycoviruses associated with fungi exhibiting different trophic lifestyles. I combine molecular biology, high-throughput sequencing, and bioinformatics approaches to investigate how viral infections influence fungal physiology, metabolism, and interactions with the plant host and the environment.',
+        'Before joining Penn State, I obtained my M.Sc. in Plant Biotechnology at CINVESTAV-Irapuato, where my project focused on developing synthetic bacterial communities and transformation methods for Bacillus species. I received my B.Sc. in Biotechnology Engineering from Universidad Politécnica de Pénjamo, Guanajuato, Mexico.',
+        'I enjoy science communication and developing educational content that makes science more accessible to students and the general public.',
+      ],
+      researchInterests: [
+        'Fungal virology',
+        'Mycovirus discovery and diversity',
+        'Virus–fungus interactions',
+        'Plant pathology',
+        'Bioinformatics and comparative genomics',
+        'RNA virus evolution',
+        'Next-generation sequencing',
+        'Fungal ecology',
+        'Microbial interactions',
+      ],
+      education: [
+        {
+          institution: 'The Pennsylvania State University',
+          degree: 'Ph.D. in Plant Pathology and Environmental Microbiology',
+          period: '2026–Present',
+          details: 'Advisor: Dr. Ricardo I. Alcalá Briseño · Research topic: Functional characterization of mycoviruses and their impact on fungal biology across contrasting trophic lifestyles.',
+        },
+        {
+          institution: 'Centro de Investigación y de Estudios Avanzados (CINVESTAV), Unidad Irapuato',
+          degree: 'M.S. in Plant Biotechnology',
+        },
+        {
+          institution: 'Universidad Politécnica de Pénjamo',
+          degree: 'B.S. in Biotechnology Engineering',
+        },
+      ],
+      currentResearch: {
+        summary: 'My current research investigates the diversity and biological interactions of mycoviruses associated with fungi representing different ecological lifestyles, including plant pathogens, saprotrophs, and ectomycorrhizal fungi.',
+        projects: [
+          'Identification of novel mycoviruses using high-throughput sequencing.',
+          'Construction and curation of comprehensive mycovirus databases.',
+          'Bioinformatic analysis of fungal viromes.',
+          'Comparative analyses of viral diversity among fungal lifestyles.',
+          'Functional characterization of virus-induced changes in fungal metabolism.',
+          'Investigation of host–virus interactions using molecular biology and transcriptomics.',
+        ],
+      },
+      outreach: 'I actively engage in science communication through educational content designed for students and the general public. My goal is to make science more accessible, foster curiosity, and inspire the next generation of scientists by promoting scientific literacy and encouraging a greater appreciation for research and discovery.',
+    },
   },
   {
+    slug: 'meghan-shoger',
     name: 'Meghan Shoger',
-    role: 'M.S. Student (Co-advised with Dr. David M. Beyer)',
+    role: 'M.S. Student · Briseño Lab & Mushroom Research Center',
     group: 'member',
-    affiliation: 'Department of Plant Pathology & Environmental Microbiology & Mushroom Research Center',
-    focus: 'Epidemiology of mycoviruses in white button mushroom (Agaricus bisporus) and automated molecular diagnostics.',
+    affiliation: 'Department of Plant Pathology & Environmental Microbiology & Mushroom Research Center, Penn State',
+    focus: 'Investigating La France disease and mycoviruses in cultivated mushrooms using molecular diagnostics and robotic automation for high-throughput RNA extraction.',
+    profile: {
+      advisor: 'Dr. Ricardo I. Alcalá Briseño & Dr. David M. Beyer (Co-advisor)',
+      bio: [
+        "Meghan is a master's student investigating La France disease and other mycoviruses associated with cultivated mushrooms. Her research focuses on developing molecular diagnostic approaches and implementing robotic automation for high-throughput RNA extraction to improve the efficiency and scalability of virus detection in mushroom production systems.",
+        'Before joining Penn State, Meghan gained research experience in plant pathology, fungal biology, and molecular diagnostics at the University of Maryland and the USDA. Her work included fungal isolation and identification, plant disease surveys, DNA extraction, and molecular characterization of fungal isolates.',
+      ],
+      researchInterests: [
+        'Mycovirus epidemiology',
+        'La France disease',
+        'Molecular diagnostics',
+        'Robotic RNA extraction automation',
+        'Fungal biology',
+        'Plant pathology',
+      ],
+      education: [
+        {
+          institution: 'The Pennsylvania State University',
+          degree: 'M.S. in Plant Pathology & Environmental Microbiology',
+          details: 'Co-advised by Dr. Ricardo I. Alcalá Briseño and Dr. David M. Beyer.',
+        },
+        {
+          institution: 'University of Maryland, College Park',
+          degree: 'B.S. in Plant Biology',
+        },
+      ],
+    },
   },
   {
+    slug: 'reece-kiesling',
     name: 'Reece P. Kiesling',
-    role: 'Undergraduate Research Volunteer',
+    role: 'Undergraduate Researcher · Briseño Lab',
     group: 'member',
     affiliation: 'The Pennsylvania State University',
-    focus: 'Investigating interactions between plant-parasitic nematodes and viral ecology in wild blueberry and productive systems.',
+    focus: 'Investigating potential associations between plant-parasitic nematodes and nepoviruses in wild forest and cultivated commercial blueberries in Pennsylvania.',
+    profile: {
+      advisor: 'Dr. Ricardo I. Alcalá Briseño',
+      bio: [
+        'Reece is an undergraduate researcher investigating the potential association between plant-parasitic nematodes and nepoviruses in wild and cultivated blueberries in Pennsylvania.',
+        'The project examines wild blueberry populations in forest ecosystems and cultivated blueberries in commercial production systems, focusing on the occurrence of nematodes and potential nepovirus infections. This research aims to improve our understanding of virus–vector associations and viral connectivity between natural and agricultural ecosystems.',
+      ],
+      researchInterests: [
+        'Plant-parasitic nematodes',
+        'Nepoviruses',
+        'Virus–vector associations',
+        'Wild and cultivated blueberry systems',
+        'Agro-ecosystem viral connectivity',
+      ],
+    },
   },
   {
+    slug: 'serenity-mathews',
     name: 'Serenity Mathews',
-    role: 'Laboratory Manager',
+    role: 'Research Technologist | Laboratory Manager',
     group: 'member',
-    affiliation: 'Mushroom Research Center (MRC), Penn State',
-    focus: 'Coordinating fungal cultivation trials, farm sampling logistics, and experimental infrastructure at the MRC.',
+    affiliation: 'Department of Plant Pathology & Environmental Microbiology · Mushroom Research Center (MRC), Penn State',
+    focus: 'Fungal virology and molecular diagnostics for La France disease in Agaricus bisporus from commercial farms, plus mushroom cultivation and research operations at the MRC.',
+    photo: '/src/assets/images/people/serenity-mathews.jpg',
+    photoAlt: 'Portrait of Serenity Mathews',
+    profile: {
+      office: 'Buckhout 109',
+      email: 'smm8459@psu.edu',
+      advisor: 'Dr. Ricardo I. Alcalá Briseño & Dr. David M. Beyer',
+      bio: [
+        "Serenity is a research technologist and laboratory manager in Penn State's Department of Plant Pathology and Environmental Microbiology, working with Dr. Ricardo Alcalá-Briseño and Dr. David Beyer.",
+        'Her research focuses on fungal virology, particularly La France disease in the white button mushroom (Agaricus bisporus). She uses molecular diagnostic approaches to detect La France virus in samples collected from commercial mushroom farms, supporting industry-oriented disease monitoring.',
+        "She also contributes to mushroom cultivation and research operations at Penn State's Mushroom Research Center, supporting collaborative projects involving Plant Pathology, Entomology, and Engineering.",
+      ],
+      researchInterests: [
+        'Fungal virology',
+        'La France disease (Agaricus bisporus)',
+        'Molecular diagnostics',
+        'Commercial farm disease monitoring',
+        'Mushroom Research Center operations',
+      ],
+      education: [
+        {
+          institution: 'The Pennsylvania State University',
+          degree: 'B.S. in Biology',
+        },
+      ],
+    },
   },
   {
     name: 'Postdoctoral Scholar (Open Position)',
